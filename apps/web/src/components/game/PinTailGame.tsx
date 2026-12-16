@@ -17,6 +17,8 @@ interface TailAttempt {
   distance: number;
   score: number;
   timestamp: number;
+  x: number;
+  y: number;
 }
 
 const CANVAS_WIDTH = 600;
@@ -211,8 +213,8 @@ export function PinTailGame() {
 
     // Draw existing attempts
     attempts.forEach((attempt, index) => {
-      const attemptX = attempt.distance < 9999 ? (attempt as any).x * scale : 0;
-      const attemptY = attempt.distance < 9999 ? (attempt as any).y * scale : 0;
+      const attemptX = attempt.distance < 9999 ? attempt.x * scale : 0;
+      const attemptY = attempt.distance < 9999 ? attempt.y * scale : 0;
       
       if (attempt.distance < 9999) {
         // Tail
@@ -327,11 +329,9 @@ export function PinTailGame() {
       distance,
       score,
       timestamp: Date.now(),
+      x: tailPosition.x,
+      y: tailPosition.y,
     };
-
-    // Add x,y for rendering
-    (attempt as any).x = tailPosition.x;
-    (attempt as any).y = tailPosition.y;
 
     setAttempts(prev => [...prev, attempt]);
     setLastAttempt(attempt);

@@ -12,6 +12,7 @@ import { PictionaryGame } from '@/components/game/PictionaryGame';
 import { StudentPickerGame } from '@/components/game/StudentPickerGame';
 import { PinTailGame } from '@/components/game/PinTailGame';
 import { useApp } from '@/context/AppContext';
+import { GameId } from '@/types';
 
 const gameConfigs: Record<string, { title: string; description: string }> = {
   wheel: {
@@ -47,7 +48,7 @@ export default function GamePage() {
   const { state, dispatch } = useApp();
 
   useEffect(() => {
-    dispatch({ type: 'SET_CURRENT_GAME', payload: gameId as any });
+    dispatch({ type: 'SET_CURRENT_GAME', payload: gameId as GameId });
   }, [gameId, dispatch]);
 
   const renderGame = () => {

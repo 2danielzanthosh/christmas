@@ -2,7 +2,7 @@
 
 import { getSettings } from '@/lib/utils';
 
-type SoundType = 
+export type SoundType = 
   | 'click' 
   | 'spin' 
   | 'wheelStop' 

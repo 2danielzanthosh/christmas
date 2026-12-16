@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { useApp } from '@/context/AppContext';
 import { cn } from '@/lib/utils';
+import { GameId } from '@/types';
 
 const games = [
   {
@@ -82,7 +83,7 @@ export default function HomePage() {
   const { state, dispatch } = useApp();
 
   const handleGameClick = (gameId: string) => {
-    dispatch({ type: 'SET_CURRENT_GAME', payload: gameId as any });
+    dispatch({ type: 'SET_CURRENT_GAME', payload: gameId as GameId });
   };
 
   return (

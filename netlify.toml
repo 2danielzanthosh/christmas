@@ -1,0 +1,16 @@
+# Netlify configuration for the Christmas Arcade monorepo.
+#
+# The Next.js application lives in apps/web. Netlify installs dependencies from
+# the single root package-lock.json, then builds the Next.js app in apps/web
+# using Netlify's built-in Next.js runtime (no plugin required).
+#
+# Next.js routing, static assets, and server-side functions are handled
+# automatically by the Next.js runtime. Do not set a publish directory for a
+# Next.js app — the runtime manages deployment output.
+
+[build]
+  base = "apps/web"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"

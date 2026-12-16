@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/Button';
 import { Modal, ConfirmDialog } from '@/components/ui/Modal';
 import { Confetti } from '@/components/ui/Confetti';
 import { useApp } from '@/context/AppContext';
-import { soundManager } from '@/lib/sound';
+import { soundManager, type SoundType } from '@/lib/sound';
 import { DEFAULT_SETTINGS, STORAGE_KEYS } from '@/lib/constants';
 import { cn, distributeStudents, addScore, generateId, saveSettings, resetScores } from '@/lib/utils';
 import { useFullscreen } from '@/hooks/useFullscreen';
@@ -44,7 +44,7 @@ export default function AdminPage() {
     { id: 'teams', label: 'Teams', icon: Target },
     { id: 'games', label: 'Game Settings', icon: Settings },
     { id: 'settings', label: 'General', icon: Settings },
-  ];
+  ] as const;
 
   // Initialize with default students if empty
   useEffect(() => {
@@ -181,7 +181,7 @@ export default function AdminPage() {
 
   const playTestSound = (sound: string) => {
     setTestSound(sound);
-    soundManager.play(sound as any);
+    soundManager.play(sound as SoundType);
     setTimeout(() => setTestSound(null), 1000);
   };
 
@@ -224,7 +224,7 @@ export default function AdminPage() {
               return (
                 <button
                   key={tab.id}
-                  onClick={() => { setActiveTab(tab.id as any); soundManager.play('click'); }}
+                  onClick={() => { setActiveTab(tab.id); soundManager.play('click'); }}
                   className={cn(
                     'flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 touch-manipulation',
                     activeTab === tab.id
@@ -585,11 +585,11 @@ export default function AdminPage() {
                     Game Timers (seconds)
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {[
+                    {([
                       { key: 'memory', label: 'Memory Challenge', icon: '🧠', default: 120 },
                       { key: 'scramble', label: 'Word Scramble', icon: '🔤', default: 60 },
                       { key: 'pictionary', label: 'Pictionary', icon: '🎨', default: 90 },
-                    ].map(({ key, label, icon, default: def }) => (
+                    ] as const).map(({ key, label, icon, default: def }) => (
                       <div key={key} className="text-center p-4 bg-gray-50 rounded-xl">
                         <span className="text-4xl mb-2 block">{icon}</span>
                         <label className="block text-sm font-medium text-gray-600 mb-2">{label}</label>
@@ -597,14 +597,14 @@ export default function AdminPage() {
                           <Button 
                             variant="outline" 
                             size="sm"
-                            onClick={() => updateTimer(key as any, state.settings.gameTimers[key as keyof typeof state.settings.gameTimers] - 10)}
+                            onClick={() => updateTimer(key, state.settings.gameTimers[key as keyof typeof state.settings.gameTimers] - 10)}
                           >
                             −10
                           </Button>
                           <input
                             type="number"
                             value={state.settings.gameTimers[key as keyof typeof state.settings.gameTimers]}
-                            onChange={(e) => updateTimer(key as any, parseInt(e.target.value) || def)}
+                            onChange={(e) => updateTimer(key, parseInt(e.target.value) || def)}
                             className="w-24 text-center text-xl font-bold border-2 border-gray-200 rounded-lg px-2 py-1 focus:border-purple-400 focus:outline-none"
                             min="10"
                             max="300"
@@ -612,7 +612,7 @@ export default function AdminPage() {
                           <Button 
                             variant="outline" 
                             size="sm"
-                            onClick={() => updateTimer(key as any, state.settings.gameTimers[key as keyof typeof state.settings.gameTimers] + 10)}
+                            onClick={() => updateTimer(key, state.settings.gameTimers[key as keyof typeof state.settings.gameTimers] + 10)}
                           >
                             +10
                           </Button>
@@ -632,14 +632,14 @@ export default function AdminPage() {
                     Point Values
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {[
+                    {([
                       { key: 'wheelSpin', label: 'Wheel Spin', icon: '🎡' },
                       { key: 'memoryMatch', label: 'Memory Match', icon: '🧠' },
                       { key: 'scrambleCorrect', label: 'Scramble Correct', icon: '🔤' },
                       { key: 'pictionaryCorrect', label: 'Pictionary Correct', icon: '🎨' },
                       { key: 'studentChallenge', label: 'Student Challenge', icon: '🎲' },
                       { key: 'pinTailAccuracy', label: 'Pin Tail Accuracy', icon: '🦌' },
-                    ].map(({ key, label, icon }) => (
+                    ] as const).map(({ key, label, icon }) => (
                       <div key={key} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
                         <div className="flex items-center gap-3">
                           <span className="text-2xl">{icon}</span>
@@ -649,14 +649,14 @@ export default function AdminPage() {
                           <Button 
                             variant="outline" 
                             size="sm"
-                            onClick={() => updatePointValue(key as any, state.settings.pointValues[key as keyof typeof state.settings.pointValues] - 1)}
+                            onClick={() => updatePointValue(key, state.settings.pointValues[key as keyof typeof state.settings.pointValues] - 1)}
                           >
                             −
                           </Button>
                           <input
                             type="number"
                             value={state.settings.pointValues[key as keyof typeof state.settings.pointValues]}
-                            onChange={(e) => updatePointValue(key as any, parseInt(e.target.value) || 0)}
+                            onChange={(e) => updatePointValue(key, parseInt(e.target.value) || 0)}
                             className="w-20 text-center text-lg font-bold border-2 border-gray-200 rounded-lg px-2 py-1 focus:border-purple-400 focus:outline-none"
                             min="0"
                             max="100"
@@ -664,7 +664,7 @@ export default function AdminPage() {
                           <Button 
                             variant="outline" 
                             size="sm"
-                            onClick={() => updatePointValue(key as any, state.settings.pointValues[key as keyof typeof state.settings.pointValues] + 1)}
+                            onClick={() => updatePointValue(key, state.settings.pointValues[key as keyof typeof state.settings.pointValues] + 1)}
                           >
                             +
                           </Button>
